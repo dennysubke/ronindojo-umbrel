@@ -9,7 +9,7 @@ export const verifyUserPassword = (password: string) =>
         ? Effect.void
         : Effect.fail(
             new ValidationError({
-              errors: { password: "Invalid RoninUI app password" },
+              errors: { password: "Invalid RoninDojo app password" },
             }),
           ),
     ),

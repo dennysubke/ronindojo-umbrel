@@ -26,7 +26,7 @@ COPY --from=package /release/ /
 
 FROM node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8470 USE_REAL_DATA=true
-LABEL org.opencontainers.image.title="RoninUI for Umbrel" \
+LABEL org.opencontainers.image.title="RoninDojo for Umbrel" \
       org.opencontainers.image.source="https://github.com/dennysubke/roninui-umbrel" \
       org.opencontainers.image.licenses="AGPL-3.0"
 COPY --from=package /release/ /release/

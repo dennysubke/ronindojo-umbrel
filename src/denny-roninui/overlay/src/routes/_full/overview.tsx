@@ -34,7 +34,7 @@ const getPageData = createServerFn({ method: "GET" }).handler(async () =>
 
 export const Route = createFileRoute("/_full/overview")({
   loader: () => getPageData(),
-  head: () => ({ meta: [{ title: "Overview | RoninUI" }] }),
+  head: () => ({ meta: [{ title: "Overview | RoninDojo" }] }),
   component: Page,
 });
 

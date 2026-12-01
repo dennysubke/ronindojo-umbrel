@@ -21,7 +21,7 @@ import { safeCallbackUrl } from "./safe-callback-url.server";
 export async function handleSignIn(input: typeof SignInSchema.Type) {
   const identity = await sessionIdentity();
   if (!(await matchesPassword(input.password)))
-    return actionError({ password: "Invalid RoninUI app password" });
+    return actionError({ password: "Invalid RoninDojo app password" });
   await effectRuntime.runPromise(createSession(identity, input.rememberMe));
   return actionSuccess({ redirectTo: safeCallbackUrl(input.callbackUrl) });
 }

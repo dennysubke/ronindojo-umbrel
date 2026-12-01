@@ -17,7 +17,7 @@ const getPageData = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_full/system")({
   loader: () => getPageData(),
-  head: () => ({ meta: [{ title: "System | RoninUI" }] }),
+  head: () => ({ meta: [{ title: "System | RoninDojo" }] }),
   component: Page,
 });
 

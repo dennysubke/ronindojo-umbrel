@@ -17,14 +17,21 @@ with sync_playwright() as pw:
         status=200, content_type="text/html", body="<title>Umbrel test destination</title>"))
     page.goto(base + "/system", wait_until="domcontentloaded")
     expect(page.get_by_role("button", name="Sign In", exact=True)).to_be_visible(timeout=30000)
+    expect(page.get_by_text("Use your RoninDojo app password, available in the Umbrel app menu.")).to_be_visible()
     # The first visit receives an SSR login form before the client attaches handlers.
     page.wait_for_function("() => !document.body.inert")
     page.get_by_placeholder("Password", exact=True).fill("incorrect-test-password")
     page.get_by_role("button", name="Sign In", exact=True).click()
-    expect(page.get_by_text("Invalid RoninUI app password")).to_be_visible(timeout=15000)
+    expect(page.get_by_text("Invalid RoninDojo app password")).to_be_visible(timeout=15000)
     page.get_by_placeholder("Password", exact=True).fill(password)
     page.get_by_role("button", name="Sign In", exact=True).click()
     expect(page.get_by_role("button", name="Restart device", exact=True)).to_be_visible(timeout=30000)
+    expect(page).to_have_title("System | RoninDojo")
+    expect(page.get_by_role("button", name="RoninDojo", exact=True)).to_be_visible()
+    icon = page.locator('link[rel="icon"]')
+    expect(icon).to_have_attribute("href", "/RoninDojo-01f.svg")
+    svg = context.request.get(base + icon.get_attribute("href")).text()
+    assert ".cls-1{fill:#c11f20;}" in svg and ".cls-2{fill:#000000;}" in svg
     assert urlsplit(page.url).path == "/system"
     assert any(c["name"] == cookie_name and c["httpOnly"] for c in context.cookies())
     page.evaluate("(origin) => localStorage.setItem('roninui.umbrel.dashboard-origin', origin)", desktop)
@@ -39,6 +46,8 @@ with sync_playwright() as pw:
     for path in ["/overview", "/bitcoin-core", "/dojo", "/applications", "/settings", "/logs", "/troubleshooting"]:
         response = page.goto(base + path, wait_until="domcontentloaded")
         assert response and response.ok, f"{path}: {response.status if response else 'No response'}"
+        if path == "/overview":
+            expect(page).to_have_title("Overview | RoninDojo")
         expect(page.get_by_text("Something went wrong", exact=True)).to_have_count(0)
     app_id = os.environ.get("APP_ID", "denny-roninui")
     for route, label, destination in [

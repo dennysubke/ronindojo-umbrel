@@ -21,14 +21,14 @@ function Page() {
     <MotionContainer className="space-y-6">
       <PageIntro
         title="Settings"
-        description="RoninUI account and device access."
+        description="RoninDojo account and device access."
         icon={<Settings className="size-5" />}
       />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <MotionItem>
           <SurfaceCard>
             <SurfaceHeader
-              title="RoninUI password"
+              title="RoninDojo password"
               icon={<LockKeyhole className="size-4" />}
             />
             <CardContent>

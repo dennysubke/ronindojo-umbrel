@@ -55,7 +55,7 @@ export function HeaderMenu({ compact = false }: HeaderMenuProps) {
       ) : (
         <DropdownMenuTrigger className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white/72 transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white">
           <CircleUserRound className="size-4" />
-          <span>RoninUI</span>
+          <span>RoninDojo</span>
           <ChevronDown className="size-4" />
         </DropdownMenuTrigger>
       )}

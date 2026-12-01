@@ -108,7 +108,7 @@ export function SignInForm({ callbackUrl }: SignInFormProps) {
             </Button>
           </form>
           <p className="text-center text-sm text-muted-foreground">
-            Use your RoninUI app password, available in the Umbrel app menu.
+            Use your RoninDojo app password, available in the Umbrel app menu.
           </p>
         </CardContent>
       </Card>

@@ -28,7 +28,7 @@ export const describeRoninDojoHealth = (
       return {
         label: "Dojo service is unavailable",
         message:
-          "The Dojo API did not answer the latest request. Check the RoninUI app logs in Umbrel.",
+          "The Dojo API did not answer the latest request. Check the RoninDojo app logs in Umbrel.",
         severity: "critical",
       };
     case "INDEXER_NOT_RUNNING":
