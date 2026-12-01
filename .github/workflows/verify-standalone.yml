@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/verify-standalone.yml'
-      - 'denny-roninui/**'
-      - 'src/denny-roninui/**'
+      - 'denny-ronindojo/**'
+      - 'src/denny-ronindojo/**'
       - 'tests/**'
   workflow_dispatch:
 
@@ -29,8 +29,8 @@ jobs:
           persist-credentials: false
       - name: Verify the distributed bundle and its corresponding source
         run: |
-          release=denny-roninui/hooks/runtime
-          recipe=src/denny-roninui
+          release=denny-ronindojo/hooks/runtime
+          recipe=src/denny-ronindojo
           (cd "$release" && sha256sum --strict --check sha256)
           cmp "$recipe/runtime-launch.sh" "$release/launch"
           work=$(mktemp -d)

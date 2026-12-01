@@ -2,7 +2,7 @@
 # Run on a Linux host with Docker Compose v2, Bash, mikefarah/yq v4, jq and openssl. All state is temporary.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
-app=$repo/denny-roninui
+app=$repo/denny-ronindojo
 work=$(mktemp -d)
 export APP_ID="roninsmoke$(openssl rand -hex 5)" APP_DATA_DIR="$work/app" UMBREL_ROOT="$work/umbrel"
 export EXPORTS_APP_ID=$APP_ID EXPORTS_APP_DIR=$APP_DATA_DIR EXPORTS_TOR_DATA_DIR="$work/umbrel/tor"
@@ -37,7 +37,7 @@ cp "$app/torrc" "$APP_DATA_DIR/torrc"
 cp "$app/soroban.env.template" "$APP_DATA_DIR/soroban.env"
 printf 'dependencies:\n  bitcoin: %s\n' "$expected_provider" > "$APP_DATA_DIR/settings.yml"
 source "$app/exports.sh"
-test "$APP_DENNY_RONINUI_BITCOIN_APP_ID" = "$expected_provider"
+test "$APP_DENNY_RONINDOJO_BITCOIN_APP_ID" = "$expected_provider"
 
 # The hook creates private app directories with the UID used by each upstream container.
 admin=()
@@ -54,7 +54,7 @@ cleanup() {
   return "$status"
 }
 trap cleanup EXIT
-"${admin[@]}" env APP_DATA_DIR="$APP_DATA_DIR" APP_DENNY_RONINUI_CHAIN="$APP_DENNY_RONINUI_CHAIN" APP_DENNY_RONINUI_EXPLORER="$APP_DENNY_RONINUI_EXPLORER" bash "$app/hooks/pre-start"
+"${admin[@]}" env APP_DATA_DIR="$APP_DATA_DIR" APP_DENNY_RONINDOJO_CHAIN="$APP_DENNY_RONINDOJO_CHAIN" APP_DENNY_RONINDOJO_EXPLORER="$APP_DENNY_RONINDOJO_EXPLORER" bash "$app/hooks/pre-start"
 
 # Supply only the platform-owned app proxy definition, service DNS names and external providers.
 # Both networks are private. Tor can create its service keys without publishing an onion.
@@ -90,7 +90,7 @@ YAML
 
 # Use the backend's own MariaDB client and image initialization schema. Credentials stay in the container.
 "${compose[@]}" exec -T db sh -ec 'MYSQL_PWD="$MYSQL_PASSWORD" mariadb -h 127.0.0.1 -u "$MYSQL_USER" "$MYSQL_DATABASE" --batch --skip-column-names -e "SHOW TABLES" | grep -q .'
-"${compose[@]}" exec -T -e "GATEWAY=${APP_ID}_tor_1" -e "ADMIN_KEY=$APP_DENNY_RONINUI_ADMIN_KEY" -e "WALLET_KEY=$APP_DENNY_RONINUI_API_KEY" providers node /fixtures.mjs probe
+"${compose[@]}" exec -T -e "GATEWAY=${APP_ID}_tor_1" -e "ADMIN_KEY=$APP_DENNY_RONINDOJO_ADMIN_KEY" -e "WALLET_KEY=$APP_DENNY_RONINDOJO_API_KEY" providers node /fixtures.mjs probe
 
 if [[ -n ${SMOKE_BROWSER_PYTHON:-} ]]; then
   web_id=$("${compose[@]}" ps -q web)

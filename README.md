@@ -11,6 +11,8 @@ Requires umbrelOS 2.0 or later.
 3. Launch **RoninDojo** from the Umbrel desktop. Use the initial password shown in the Umbrel app details. You can change this password in RoninUI settings.
 4. On **Overview**, select **Pairing info** on the Dojo card. Scan the QR code in a compatible wallet to connect it to this backend over Tor. First startup takes time while the backend initializes its database and creates its onion address.
 
+If you already installed the port under its former app ID `denny-roninui`, back up that installation before switching. Umbrel treats `denny-ronindojo` as a separate app. Stop the old app before starting the new one because both use port 8470.
+
 Each Dojo installation has its own wallet records, onion address and API credentials. Wallets already connected to another Dojo continue to use that backend. To move a wallet to this backend, use the wallet to scan the pairing code shown in RoninUI. Keep the pairing code private because it contains the wallet API credential.
 
 The transaction broadcast tool always offers your own Dojo. On mainnet, it also offers mempool.space and Blockstream over Tor. When the Bitcoin app reports another network or its network setting is unavailable, the tool uses Dojo only.
@@ -30,12 +32,12 @@ RoninUI recognizes the standard LAN dashboard on a `.local` hostname or a privat
 
 The port uses RoninUI v3.1.0, commit `ad6398b5b32838d54ff65365c32d666b60cb7797`. The release build verifies the upstream archive, applies the Umbrel changes, runs TypeScript checks, lint and tests, and packages the compiled interface and its runtime dependencies. The Store delivers this bundle with the app. A digest-pinned Node image runs it on AMD64 and ARM64. The running app serves the corresponding RoninUI source and its build recipe at `/source.tgz`. [Upstream source](https://git.ronindojo.io/Ronin/monorepo) · [AGPL-3.0 license](LICENSE)
 
-The pinned Dojo 1.29.3 tracker includes a read-only override of `lib/bitcoind-rpc/rpc-client.js` for this port. Its startup check waits for a valid Bitcoin RPC response from either Bitcoin Core or Bitcoin Knots. The override ships as readable source in `denny-roninui/hooks/backend/bitcoin-rpc-client.js`.
+The pinned Dojo 1.29.3 tracker includes a read-only override of `lib/bitcoind-rpc/rpc-client.js` for this port. Its startup check waits for a valid Bitcoin RPC response from either Bitcoin Core or Bitcoin Knots. The override ships as readable source in `denny-ronindojo/hooks/backend/bitcoin-rpc-client.js`.
 
 To rebuild the store bundle, run this command from the repository root with Docker Buildx installed.
 
 ```sh
-docker buildx build --target store-runtime --output type=local,dest=denny-roninui/hooks/runtime src/denny-roninui
+docker buildx build --target store-runtime --output type=local,dest=denny-ronindojo/hooks/runtime src/denny-ronindojo
 ```
 
 Browser tests cover navigation to the Umbrel restart, shutdown and update controls. Installation and power operations on a physical Umbrel Home N150 still need hardware verification.
