@@ -1,0 +1,23 @@
+name: Verify the standalone Umbrel app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'denny-roninui/**'
+      - 'tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start the distributed app and verify its wallet backend
+        run: bash tests/standalone-stack.sh
