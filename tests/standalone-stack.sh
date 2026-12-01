@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on a Linux host with Docker Compose v2, Bash, jq and openssl. All state is temporary.
+# Run on a Linux host with Docker Compose v2, Bash, mikefarah/yq v4, jq and openssl. All state is temporary.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 app=$repo/denny-roninui
@@ -21,7 +21,9 @@ case "$SMOKE_BITCOIN_CLIENT" in
     for field in NODE_IP RPC_PORT RPC_USER RPC_PASS ZMQ_RAWTX_PORT ZMQ_HASHBLOCK_PORT NETWORK; do
       var="APP_BITCOIN_$field"
       export "APP_BITCOIN_KNOTS_$field=${!var}"
-    done ;;
+    done
+    # Keep Core's address distinct so the test exercises the explicit Knots selection.
+    APP_BITCOIN_NODE_IP=unselected-core ;;
   *) echo "Expected SMOKE_BITCOIN_CLIENT to be core or knots." >&2; exit 2 ;;
 esac
 
@@ -33,6 +35,7 @@ mkdir -p "$APP_DATA_DIR" "$EXPORTS_TOR_DATA_DIR"
 cp -R "$app/hooks" "$APP_DATA_DIR/"
 cp "$app/torrc" "$APP_DATA_DIR/torrc"
 cp "$app/soroban.env.template" "$APP_DATA_DIR/soroban.env"
+printf 'dependencies:\n  bitcoin: %s\n' "$expected_provider" > "$APP_DATA_DIR/settings.yml"
 source "$app/exports.sh"
 test "$APP_DENNY_RONINUI_BITCOIN_APP_ID" = "$expected_provider"
 

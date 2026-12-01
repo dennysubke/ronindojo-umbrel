@@ -38,5 +38,14 @@ jobs:
           tar -xOzf "$release/roninui.tgz" .output/public/source.tgz |
             tar -C "$work" -xzf - build-recipe
           diff -qr "$recipe" "$work/build-recipe"
+      - name: Use the yq release shipped with umbrelOS 2.0.1
+        run: |
+          install_dir="$RUNNER_TEMP/umbrel-tools"
+          mkdir -p "$install_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/mikefarah/yq/releases/download/v4.24.5/yq_linux_amd64 -o "$install_dir/yq"
+          echo "c93a696e13d3076e473c3a43c06fdb98fafd30dc2f43bc771c4917531961c760  $install_dir/yq" | sha256sum --strict --check
+          chmod +x "$install_dir/yq"
+          echo "$install_dir" >> "$GITHUB_PATH"
       - name: Start the distributed app and verify its wallet backend
         run: bash tests/standalone-stack.sh
