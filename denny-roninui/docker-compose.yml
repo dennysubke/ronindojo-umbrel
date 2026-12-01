@@ -1,0 +1,55 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: denny-roninui_web_1
+      APP_PORT: "8470"
+
+  web:
+    image: ghcr.io/dennysubke/roninui-umbrel:3.1.0-umbrel.1
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8470"
+      APP_ID: ${APP_ID}
+      USE_REAL_DATA: "true"
+      JWT_SECRET: ${APP_SEED}
+      RONINUI_PASSWORD: ${APP_PASSWORD}
+      DOJO_HOST: ${APP_DOJO_NGINX_IP}
+      DOJO_NETWORK: ${APP_DOJO_BTC_NETWORK}
+      DOJO_ADMIN_KEY: ${APP_DOJO_NODE_ADMIN_KEY}
+      BITCOIND_RPC_HOST: ${APP_BITCOIN_NODE_IP}
+      BITCOIND_RPC_PORT: ${APP_BITCOIN_RPC_PORT}
+      BITCOIND_RPC_USER: ${APP_BITCOIN_RPC_USER}
+      BITCOIND_RPC_PASSWORD: ${APP_BITCOIN_RPC_PASS}
+      ELECTRUM_HOST: ${APP_ELECTRS_NODE_IP}
+      ELECTRUM_PORT: ${APP_ELECTRS_NODE_PORT}
+      INDEXER_BATCH_SUPPORT: ${APP_DOJO_INDEXER_BATCH_SUPPORT}
+      TOR_PROXY_IP: ${TOR_PROXY_IP}
+      TOR_PROXY_PORT: ${TOR_PROXY_PORT}
+      UMBREL_BITCOIN_APP_ID: ${APP_DENNY_RONINUI_BITCOIN_APP_ID}
+      UMBREL_HOSTNAME: ${DEVICE_DOMAIN_NAME}
+      UMBREL_LAN_HOST: ${DEVICE_DOMAIN_NAME}
+      UMBREL_LAN_DETAILS: ${APP_DENNY_RONINUI_LAN_DETAILS:-}
+      UMBREL_LAN_IPV4: ${APP_DENNY_RONINUI_LAN_IPV4:-}
+      UMBREL_DOJO_INDEXER_BATCH_SUPPORT: ${APP_DOJO_INDEXER_BATCH_SUPPORT}
+      UMBREL_ELECTRUM_ONION: ${APP_DENNY_RONINUI_ELECTRUM_ONION:-}
+      UMBREL_ELECTRUM_PORT: ${APP_ELECTRS_NODE_PORT}
+      UMBREL_MEMPOOL_ONION: ${APP_DENNY_RONINUI_MEMPOOL_ONION:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
