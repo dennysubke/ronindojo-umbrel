@@ -17,7 +17,7 @@ RUN /bin/sh /build-recipe/apply-overlay.sh /upstream/roninui
 RUN mkdir -p /source/roninui && \
     tar --exclude=node_modules --exclude=.output --exclude=.tanstack -cf - . | tar -C /source/roninui -xf - && \
     cp /upstream/LICENSE /source/ && cp -R /build-recipe /source/ && \
-    tar -C /source -czf public/source.tar.gz LICENSE roninui build-recipe
+    tar -C /source -czf public/source.tgz LICENSE roninui build-recipe
 RUN pnpm typecheck && pnpm test && pnpm lint:agent && pnpm build && test -f .output/server/index.mjs
 
 FROM build AS production-deps
@@ -28,7 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8470 USE_REAL_DATA=true
 LABEL org.opencontainers.image.title="RoninUI for Umbrel" \
-      org.opencontainers.image.source="https://github.com/dennysubke/dennys-umbrel-app-store" \
+      org.opencontainers.image.source="https://github.com/dennysubke/roninui-umbrel" \
       org.opencontainers.image.licenses="AGPL-3.0"
 COPY --from=build /upstream/LICENSE ./LICENSE
 COPY --from=build /upstream/roninui/.output ./.output

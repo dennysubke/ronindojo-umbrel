@@ -13,6 +13,8 @@ You need a running **Dojo** app, terminal access to your Umbrel, and an account 
 
 ## How the local store works
 
+The GitHub repository contains the build source. Use the store URL printed by the setup script when adding the app store on your device.
+
 The script builds an image for your Umbrel’s architecture, starts a Docker registry at `127.0.0.1:18547` and serves a read-only Git repository at `127.0.0.1:18548`. Both services listen on the device’s loopback interface. Umbrel downloads the store files and the app image, pinned by its SHA-256 digest, through these services.
 
 The store ID is `roninlocal` and the app ID is `roninlocal-roninui`. This gives the local build its own app directory and initial password. Your existing community stores can stay registered.

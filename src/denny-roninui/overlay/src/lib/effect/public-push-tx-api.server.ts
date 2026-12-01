@@ -7,6 +7,13 @@ import { type HexString, Sha256Hash } from "./schemas.ts";
 
 type PublicPushTxProvider = "mempool" | "blockstream";
 
+// Dojo maps several test chains to "testnet" and falls back to "mainnet"
+// for unsupported settings. Only an explicit Bitcoin Node mainnet enables these APIs.
+export const publicBroadcastsEnabled = Config.String("BITCOIN_NETWORK").pipe(
+  Config.withDefault(""),
+  Effect.map((network) => network === "mainnet"),
+);
+
 const endpoints = {
   mempool: "https://mempool.space/api/tx",
   blockstream: "https://blockstream.info/api/tx",
@@ -39,10 +46,17 @@ export class PublicPushTxApi extends Context.Service<PublicPushTxApi>()(
   {
     make: Effect.gen(function* () {
       const client = yield* HttpClient.HttpClient;
+      const mainnet = yield* publicBroadcastsEnabled;
 
       return {
         pushTx: (provider: PublicPushTxProvider, tx: HexString) =>
           Effect.gen(function* () {
+            if (!mainnet) {
+              return yield* new PublicPushTxError({
+                message:
+                  "Public broadcasting requires a Bitcoin Node configured for mainnet. Use your Dojo for this network.",
+              });
+            }
             const response = yield* HttpClientRequest.post(
               endpoints[provider],
             ).pipe(

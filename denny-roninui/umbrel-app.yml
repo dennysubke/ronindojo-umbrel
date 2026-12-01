@@ -4,7 +4,7 @@ category: bitcoin
 name: RoninUI
 version: "3.1.0-umbrel.1"
 tagline: Use the RoninDojo dashboard with your Umbrel Dojo
-icon: https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-store/master/denny-roninui/icon.svg
+icon: https://git.ronindojo.io/Ronin/monorepo/raw/commit/ad6398b5b32838d54ff65365c32d666b60cb7797/roninui/public/RoninDojo-01f.svg
 description: >-
   Open the original RoninUI dashboard on your Umbrel. This community port connects to your installed Dojo, its Bitcoin node and its selected Electrum server. It uses the same wallet index, Tor pairing address and blockchain as Dojo.
 
@@ -16,8 +16,8 @@ description: >-
 releaseNotes: Initial community port of RoninUI 3.1.0 for the Umbrel Dojo app.
 developer: RoninDojo
 website: https://ronindojo.io/
-repo: https://github.com/dennysubke/dennys-umbrel-app-store/tree/master/src/denny-roninui
-support: https://github.com/dennysubke/dennys-umbrel-app-store/issues
+repo: https://github.com/dennysubke/roninui-umbrel
+support: https://github.com/dennysubke/roninui-umbrel/issues
 dependencies:
   - dojo
 port: 8470

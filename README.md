@@ -8,6 +8,8 @@ Install **Dojo** from the Umbrel App Store and configure its dependencies. Some 
 
 Open RoninUI from the Umbrel desktop. Use the initial app password shown in Umbrel’s app details. You can change it in RoninUI settings.
 
+The transaction tool always offers your own Dojo. When the Bitcoin app reports mainnet, it also offers mempool.space and Blockstream over Tor. On other networks, or when the network setting is unavailable, the tool uses Dojo only.
+
 ## System controls
 
 | Control | What happens on Umbrel |
@@ -23,6 +25,6 @@ For maintenance tasks such as managing SSH keys, RoninUI links to the controls p
 
 ## Source and verification
 
-The port follows [RoninDojo/RoninUI](https://git.ronindojo.io/Ronin/monorepo) tag `v3.1.0`, commit `ad6398b5b32838d54ff65365c32d666b60cb7797`. The source archive contains the unchanged upstream UI. The Docker build verifies its SHA-256 checksum, applies the files in `src/denny-roninui/overlay`, runs the TypeScript checks and tests, and builds the application. The running app serves its complete corresponding source and build recipe at `/source.tar.gz`. See the [AGPL-3.0 license](LICENSE).
+The port follows [RoninDojo/RoninUI](https://git.ronindojo.io/Ronin/monorepo) tag `v3.1.0`, commit `ad6398b5b32838d54ff65365c32d666b60cb7797`. The source archive contains the unchanged upstream UI. The Docker build verifies its SHA-256 checksum, applies the files in `src/denny-roninui/overlay`, runs the TypeScript checks and tests, and builds the application. The running app serves its complete corresponding source and build recipe at `/source.tgz`. See the [AGPL-3.0 license](LICENSE).
 
 The production build, sign-in flow, dashboard pages and navigation to all three system actions passed local testing in Chromium. Transport tests used local Dojo and Bitcoin test services. Installation and power controls on a physical Umbrel Home still need hardware verification.

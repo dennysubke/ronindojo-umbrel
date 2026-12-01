@@ -33,7 +33,6 @@ def render(template, destination, image):
     manifest = replace_once(manifest, r"^icon: .+$", f"icon: data:image/svg+xml;base64,{icon}")
     manifest = replace_once(manifest, r"^port: 8470$", "port: 18471")
     manifest = replace_once(manifest, r"^gallery:\n(?:  - [^\n]+\n)+", "gallery: []\n")
-    manifest = replace_once(manifest, r"^repo: .+$", "repo: https://git.ronindojo.io/Ronin/monorepo")
     manifest_path.write_text(manifest)
     compose_path = app / "docker-compose.yml"
     compose = replace_once(compose_path.read_text(), r"^    image: .+$", f"    image: {image}")

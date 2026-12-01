@@ -47,7 +47,7 @@ function Page() {
         </MotionItem>
       </div>
       <a
-        href="/source.tar.gz"
+        href="/source.tgz"
         download
         className={buttonVariants({ variant: "ghost", size: "sm" })}
       >
