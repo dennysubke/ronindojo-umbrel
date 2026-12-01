@@ -4,8 +4,6 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
-import { contentSecurityPolicy } from "./src/lib/content-security-policy.js";
-
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   optimizeDeps: {
@@ -39,12 +37,10 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart(),
     nitro({
+      plugins: ["./server/plugins/content-security-policy"],
       routeRules: {
         // Keep existing download links while serving the archive as a file, without HTTP gzip decoding.
         "/source.tar.gz": { redirect: "/source.tgz" },
-        "/**": {
-          headers: { "Content-Security-Policy": contentSecurityPolicy },
-        },
       },
     }),
     viteReact(),

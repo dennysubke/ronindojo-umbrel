@@ -91,3 +91,9 @@ YAML
 # Use the backend's own MariaDB client and image initialization schema. Credentials stay in the container.
 "${compose[@]}" exec -T db sh -ec 'MYSQL_PWD="$MYSQL_PASSWORD" mariadb -h 127.0.0.1 -u "$MYSQL_USER" "$MYSQL_DATABASE" --batch --skip-column-names -e "SHOW TABLES" | grep -q .'
 "${compose[@]}" exec -T -e "GATEWAY=${APP_ID}_tor_1" -e "ADMIN_KEY=$APP_DENNY_RONINUI_ADMIN_KEY" -e "WALLET_KEY=$APP_DENNY_RONINUI_API_KEY" providers node /fixtures.mjs probe
+
+if [[ -n ${SMOKE_BROWSER_PYTHON:-} ]]; then
+  web_id=$("${compose[@]}" ps -q web)
+  web_ip=$(docker inspect --format "{{(index .NetworkSettings.Networks \"${APP_ID}_default\").IPAddress}}" "$web_id")
+  "$SMOKE_BROWSER_PYTHON" "$repo/tests/http-sign-in.py" "$web_ip"
+fi

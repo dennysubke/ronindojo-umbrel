@@ -47,5 +47,11 @@ jobs:
           echo "c93a696e13d3076e473c3a43c06fdb98fafd30dc2f43bc771c4917531961c760  $install_dir/yq" | sha256sum --strict --check
           chmod +x "$install_dir/yq"
           echo "$install_dir" >> "$GITHUB_PATH"
+      - name: Set up the browser sign-in test
+        if: matrix.client == 'core'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ronin-browser"
+          "$RUNNER_TEMP/ronin-browser/bin/pip" install 'playwright==1.56.0'
+          echo "SMOKE_BROWSER_PYTHON=$RUNNER_TEMP/ronin-browser/bin/python" >> "$GITHUB_ENV"
       - name: Start the distributed app and verify its wallet backend
         run: bash tests/standalone-stack.sh
