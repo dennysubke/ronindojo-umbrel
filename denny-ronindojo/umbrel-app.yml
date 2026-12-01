@@ -6,7 +6,7 @@ version: "3.1.0-umbrel.6"
 tagline: Pair your Bitcoin wallet with your own Dojo
 icon: https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-ronindojo/logo.png
 description: >-
-  A community port of RoninDojo for Umbrel, with the RoninUI dashboard and its own Dojo wallet backend. This app includes the Dojo tracker, MariaDB database, Soroban and a private Tor wallet endpoint. It uses your existing Bitcoin Node or Bitcoin Knots and your selected Electrum server (Electrs or Fulcrum). Fulcrum supports batched wallet imports.
+  RoninDojo runs a private Dojo wallet backend on your Umbrel. This app includes the Dojo tracker, MariaDB database, Soroban and a private Tor wallet endpoint. It uses your existing Bitcoin Node or Bitcoin Knots and your selected Electrum server (Electrs or Fulcrum). Fulcrum supports batched wallet imports.
 
 
   Open RoninDojo and sign in with the initial app password shown in Umbrel. Scan the pairing code in your wallet, check synchronization and fees, inspect transactions and rescan accounts. Under System, inspect the device and open your Umbrel owner's restart, shutdown, update and log controls.
@@ -17,7 +17,7 @@ description: >-
 
   This installation has its own wallet index and Tor address. Wallets previously connected to another Dojo need to pair again. Verify wallet balances and transaction histories after pairing. Use the same chain for Bitcoin and the Electrum server. Mainnet, testnet, testnet4 and signet are supported. Changing chains stops the tracker to protect the existing index.
 releaseNotes: >-
-  This package uses the new app ID denny-ronindojo. Umbrel treats it as a separate installation. If you already use RoninUI or RoninDojo on port 8470, back up the old installation before switching and stop it before starting this one. A fresh installation creates a new Dojo index, wallet pairing code and Tor address.
+  This package uses the new app ID denny-ronindojo. Umbrel treats it as a separate installation. If a previous installation uses port 8470, back up the old installation before switching and stop it before starting this one. A fresh installation creates a new Dojo index, wallet pairing code and Tor address.
 developer: RoninDojo and Dojo Open Source Project
 website: https://ronindojo.io/
 repo: https://github.com/dennysubke/dennys-umbrel-app-store/tree/master/denny-ronindojo
