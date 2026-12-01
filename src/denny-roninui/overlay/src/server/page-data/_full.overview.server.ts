@@ -20,7 +20,6 @@ export async function loadPageData() {
             Effect.orElseSucceed(() => null),
           ),
           dojoStatusData: DojoApi.use((dojo) => dojo.status).pipe(
-            Effect.timeout("4 seconds"),
             Effect.orElseSucceed(() => null),
           ),
           lastBlocksData: PubSubService.use((service) =>

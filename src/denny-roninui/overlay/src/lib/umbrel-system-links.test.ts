@@ -6,8 +6,8 @@ const app = "http://umbrel.local:8470/system?private=keep";
 
 test("system power links open native owner confirmation and discard app query parameters", () => {
   assert.equal(
-    getUmbrelSystemUrl("restart", "http://umbrel.local:18471/system"),
-    "http://umbrel.local/settings?dialog=restart",
+    getUmbrelSystemUrl("restart", "http://umbrel.local:10123/system"),
+    null,
   );
   for (const action of ["restart", "shutdown"] as const) {
     assert.equal(
@@ -23,8 +23,8 @@ test("system power links open native owner confirmation and discard app query pa
 
 test("app and system log dialogs target the selected service", () => {
   assert.equal(
-    getUmbrelSystemUrl({ appLogs: "dojo" }, app),
-    "http://umbrel.local/settings?dialog=troubleshoot&app=dojo",
+    getUmbrelSystemUrl({ appLogs: "denny-roninui" }, app),
+    "http://umbrel.local/settings?dialog=troubleshoot&app=denny-roninui",
   );
   assert.equal(
     getUmbrelSystemUrl("system-logs", app),
@@ -47,4 +47,11 @@ test("the reverse-proxy and Tor dashboard origins must be explicit", () => {
     getUmbrelSystemUrl("settings", app, "https://name:password@home.local"),
   );
   assert.throws(() => getUmbrelSystemUrl("settings", app, "javascript:1"));
+});
+
+test("the bundled Dojo uses its own app settings", () => {
+  assert.equal(
+    getUmbrelSystemUrl({ appSettings: "denny-roninui" }, app),
+    "http://umbrel.local/?dialog=app-settings&app=denny-roninui",
+  );
 });

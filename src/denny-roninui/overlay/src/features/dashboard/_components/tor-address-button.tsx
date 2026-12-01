@@ -48,10 +48,10 @@ export function TorAddressButton({
 
     try {
       await copyText(address);
-      toast.success("RoninDojo Tor address copied to clipboard");
+      toast.success("RoninUI Tor address copied to clipboard");
     } catch (error) {
-      console.error("Failed to copy RoninDojo Tor address:", error);
-      toast.error("Failed to copy RoninDojo Tor address.");
+      console.error("Failed to copy RoninUI Tor address:", error);
+      toast.error("Failed to copy RoninUI Tor address.");
     }
   }, [address, hasTorAddress]);
 
@@ -72,9 +72,9 @@ export function TorAddressButton({
       />
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>RoninDojo Tor address</DialogTitle>
+          <DialogTitle>RoninUI Tor address</DialogTitle>
           <DialogDescription>
-            Share this address to access your RoninDojo over Tor.
+            Open this address in Tor Browser to use the RoninUI dashboard.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center gap-6 py-2">
@@ -88,7 +88,7 @@ export function TorAddressButton({
                   value={address}
                   readOnly
                   className="bg-muted/50"
-                  aria-label="RoninDojo Tor address"
+                  aria-label="RoninUI Tor address"
                 />
                 <Button
                   type="button"
@@ -103,7 +103,8 @@ export function TorAddressButton({
             </>
           ) : (
             <div className="w-full rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              RoninDojo Tor address is unavailable.
+              The dashboard onion address is unavailable. Check remote access in
+              Umbrel Settings.
             </div>
           )}
         </div>

@@ -33,7 +33,9 @@ export const ronindojoStatusLayer = Layer.effectDiscard(
       Effect.flatMap(({ chain, tracker, indexer }) => {
         const ibdFinished = chain !== null && !chain.initialblockdownload;
         const dojoSynced =
-          !!chain && !!tracker && tracker.blocks >= chain.blocks - 3;
+          !!chain &&
+          tracker?.blocks != null &&
+          tracker.blocks >= chain.blocks - 3;
         const indexerSynced =
           !!chain && indexer !== null && indexer >= chain.blocks - 3;
         // A service response establishes reachability, not the state of Docker itself.

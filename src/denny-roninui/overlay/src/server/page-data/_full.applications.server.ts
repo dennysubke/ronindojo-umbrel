@@ -4,6 +4,7 @@ import { DojoVersionsService } from "@/lib/data/versions.server";
 import { PubSubService } from "@/lib/effect/data-emitter.server";
 import { effectRuntime } from "@/lib/effect/effect-runtime.server";
 import { isUserAuthenticated } from "@/server/protected-entry.server";
+import { getUmbrelAppIds } from "@/server/umbrel-app-ids.server";
 
 const unavailable = "Unavailable";
 
@@ -56,6 +57,7 @@ export async function loadPageData() {
       dojoStatusData,
       versions: { ...versions },
       initialServerType,
+      mempoolInstalled: getUmbrelAppIds().mempoolInstalled,
       blockExplorerType,
       blockExplorerOnionUrl: explorer ? `http://${explorer}` : unavailable,
       indexerTorAddress: hostPort(indexer, process.env.UMBREL_ELECTRUM_PORT),

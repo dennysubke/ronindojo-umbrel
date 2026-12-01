@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { Boxes, ExternalLink, FileText, Wrench } from "lucide-react";
+import { useCallback } from "react";
 import { Dojo } from "@/components/icons/dojo";
 import { MotionContainer, MotionItem } from "@/components/motion-wrapper";
 import Link from "@/components/router-link";
@@ -116,10 +117,9 @@ export const Route = createFileRoute("/_full/dojo/")({
   component: Page,
 });
 
-const openSettings = () => openUmbrelSystem({ appSettings: "dojo" });
-
 function Page() {
   const {
+    appId,
     dojoData,
     stoppedContainers,
     orderedContainers,
@@ -130,6 +130,10 @@ function Page() {
     stackState,
     dojoMaintenanceToolUrl,
   } = Route.useLoaderData();
+  const openSettings = useCallback(
+    () => openUmbrelSystem({ appSettings: appId }),
+    [appId],
+  );
   return (
     <MotionContainer className="space-y-6">
       <PageIntro

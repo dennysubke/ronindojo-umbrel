@@ -6,6 +6,7 @@ import { DojoApi } from "@/lib/effect/dojo-api/dojo-api.server";
 import { effectRuntime } from "@/lib/effect/effect-runtime.server";
 import { readServiceStates } from "@/lib/umbrel/service-status.server";
 import { isUserAuthenticated } from "@/server/protected-entry.server";
+import { getUmbrelAppIds } from "@/server/umbrel-app-ids.server";
 
 const _maintenanceTools = [
   {
@@ -79,7 +80,7 @@ const getDojoMaintenanceToolUrl = (pairingUrl: string) =>
   new URL("/admin/", pairingUrl).href;
 
 export async function loadPageData() {
-  await isUserAuthenticated("/overview");
+  await isUserAuthenticated("/dojo");
 
   const dojoData = await effectRuntime.runPromise(
     Effect.all(
@@ -180,6 +181,7 @@ export async function loadPageData() {
       : getDojoMaintenanceToolUrl(dojoData.dojoPairingData.pairing.url);
 
   return {
+    appId: getUmbrelAppIds().roninui,
     dojoData,
     stoppedContainers,
     orderedContainers,

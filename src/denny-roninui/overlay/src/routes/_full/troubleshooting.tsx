@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_full/troubleshooting")({
 });
 
 function Page() {
-  const { bitcoin, indexer } = Route.useLoaderData();
+  const { bitcoin, indexer, roninui } = Route.useLoaderData();
   return (
     <MotionContainer className="space-y-6">
       <PageIntro
@@ -50,7 +50,7 @@ function Page() {
             description="Inspect wallet indexing and network connectivity."
             icon={<Activity className="size-4" />}
             label="Open Dojo logs"
-            action={{ appLogs: "dojo" }}
+            action={{ appLogs: roninui }}
           />
         </MotionItem>
         <MotionItem>

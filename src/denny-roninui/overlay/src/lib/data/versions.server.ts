@@ -25,7 +25,7 @@ export const getDojoVersion = Effect.gen(function* () {
   const client = HttpClient.filterStatusOk(yield* HttpClient.HttpClient);
   const response = yield* client.get(`http://${host}:8081/js/conf.js`);
   const config = yield* response.text;
-  // Only return the published version. The script also carries an administrator credential.
+  // Parse only the published version from the bundled nginx metadata.
   return (
     /^\s*dojoVersion:\s*"([a-z0-9._+-]{1,80})"/im.exec(config)?.[1] ?? null
   );

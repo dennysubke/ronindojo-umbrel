@@ -13,26 +13,23 @@ RUN pnpm install --frozen-lockfile
 
 COPY . /build-recipe
 RUN /bin/sh /build-recipe/apply-overlay.sh /upstream/roninui
-# Offer the corresponding modified source and its build recipe with the UI.
-RUN mkdir -p /source/roninui && \
-    tar --exclude=node_modules --exclude=.output --exclude=.tanstack -cf - . | tar -C /source/roninui -xf - && \
-    cp /upstream/LICENSE /source/ && cp -R /build-recipe /source/ && \
-    tar -C /source -czf public/source.tgz LICENSE roninui build-recipe
+RUN /bin/sh /build-recipe/offer-source.sh /upstream/roninui
 RUN pnpm typecheck && pnpm test && pnpm lint:agent && pnpm build && test -f .output/server/index.mjs
 
-FROM build AS production-deps
-RUN pnpm prune --prod --ignore-scripts --yes
+# The release contains JavaScript, static assets and their runtime dependencies.
+# Build once, then launch it under the native Node image on each Umbrel device.
+FROM build AS package
+RUN /bin/sh /build-recipe/package-runtime.sh /upstream/roninui /release
+
+FROM scratch AS store-runtime
+COPY --from=package /release/ /
 
 FROM node:24.22.0-bookworm-slim@sha256:91acba91b842bec0bf7ea6f5e09c644c7ccad72c4996ed9616d861d1c7cd60d4
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8470 USE_REAL_DATA=true
 LABEL org.opencontainers.image.title="RoninUI for Umbrel" \
       org.opencontainers.image.source="https://github.com/dennysubke/roninui-umbrel" \
       org.opencontainers.image.licenses="AGPL-3.0"
-COPY --from=build /upstream/LICENSE ./LICENSE
-COPY --from=build /upstream/roninui/.output ./.output
-COPY --from=production-deps /upstream/roninui/node_modules ./node_modules
+COPY --from=package /release/ /release/
 USER 1000:1000
 EXPOSE 8470
-CMD ["node", ".output/server/index.mjs"]
+ENTRYPOINT ["/bin/sh", "/release/launch"]

@@ -9,5 +9,6 @@ export function getUmbrelAppIds() {
         ? "fulcrum"
         : "electrs",
     roninui: process.env.APP_ID ?? "denny-roninui",
+    mempoolInstalled: process.env.UMBREL_MEMPOOL_INSTALLED === "true",
   };
 }

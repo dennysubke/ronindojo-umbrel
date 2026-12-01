@@ -20,10 +20,10 @@ import {
   HttpClientResponse,
 } from "effect/http";
 
-import { ConfigService } from "@/lib/effect/config.server";
 import type { HexString } from "@/lib/effect/schemas";
+import { ConfigService } from "../config.server.ts";
 
-import * as DojoApiSchema from "./dojo-api-schema";
+import * as DojoApiSchema from "./dojo-api-schema.ts";
 
 export class InvalidDojoUrlError extends Data.TaggedError(
   "InvalidDojoUrlError",
@@ -53,12 +53,16 @@ export class DojoApi extends Context.Service<DojoApi>()("DojoApi", {
       "DOJO_NETWORK",
     );
     const prefix = network === "mainnet" ? "/v2" : "/test/v2";
-    const defaultClient = yield* HttpClient.HttpClient;
+    const transport = yield* HttpClient.HttpClient;
+    const defaultClient = HttpClient.transformResponse(transport, (request) =>
+      Effect.provideService(request, FetchHttpClient.RequestInit, {
+        redirect: "error",
+      }),
+    );
 
     const accessToken = yield* Ref.make<Option.Option<string>>(Option.none());
 
-    // Umbrel's Dojo serves the current hidden-service hostname separately
-    // because the initial export may still read "notyetset.onion".
+    // Read the bundled Tor service’s current wallet hostname after bootstrap.
     const getDojoUrl = HttpClient.filterStatusOk(defaultClient)
       .get(`http://${host}:8081/onion`)
       .pipe(
@@ -101,7 +105,7 @@ export class DojoApi extends Context.Service<DojoApi>()("DojoApi", {
       Effect.mapError(
         () =>
           new DojoApiError({
-            message: "Could not authenticate to the Umbrel Dojo app.",
+            message: "Could not authenticate to the bundled Dojo API.",
           }),
       ),
       Effect.tap((freshToken) => Ref.set(accessToken, Option.some(freshToken))),
@@ -174,7 +178,9 @@ export class DojoApi extends Context.Service<DojoApi>()("DojoApi", {
     return {
       status: HttpClientRequest.get("/status").pipe(
         executeWithAuthRefresh(DojoApiSchema.DojoStatusSchema),
-        Effect.timeout("5 seconds"),
+        // The API waits up to five seconds for its indexer before returning
+        // a partial response with its own tracker/database height.
+        Effect.timeout("8 seconds"),
       ),
       pairingPayload,
       fees: HttpClientRequest.get("/fees").pipe(

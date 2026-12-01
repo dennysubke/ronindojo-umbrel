@@ -102,9 +102,7 @@ export function getUmbrelSystemUrl(
       systemPath(action),
       explicitDashboard(configuredOrigin.trim(), app),
     ).href;
-  // The private test store uses its own app ID and LAN port.
-  if (!["8470", "18471"].includes(app.port) || !localAppHost(app.hostname))
-    return null;
+  if (app.port !== "8470" || !localAppHost(app.hostname)) return null;
   return new URL(systemPath(action), `${app.protocol}//${app.hostname}`).href;
 }
 

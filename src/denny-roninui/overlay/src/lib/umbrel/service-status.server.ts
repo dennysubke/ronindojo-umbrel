@@ -12,7 +12,7 @@ export const readServiceSnapshot = Effect.gen(function* () {
         Effect.timeout("5 seconds"),
         Effect.option,
       ),
-      dojo.status.pipe(Effect.timeout("5 seconds"), Effect.option),
+      dojo.status.pipe(Effect.option),
       Effect.tryPromise(readIndexerHeight).pipe(Effect.option),
     ],
     { concurrency: "unbounded" },
@@ -40,6 +40,7 @@ export const readServiceStates = Effect.gen(function* () {
   return [
     serviceState("bitcoind", chain !== null),
     serviceState("nodejs", tracker !== null),
+    serviceState("db", tracker?.blocks != null),
     serviceState(
       batchSupport === "active" ? "fulcrum" : "electrs",
       indexer !== null,

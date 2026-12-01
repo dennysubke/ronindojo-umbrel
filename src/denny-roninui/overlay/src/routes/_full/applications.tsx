@@ -45,15 +45,17 @@ function Page() {
           />
         </MotionItem>
 
-        <MotionItem>
-          <BlockExplorerCard
-            explorerType={appData.blockExplorerType}
-            logHref="/logs/explorer"
-            onionUrl={appData.blockExplorerOnionUrl}
-            btcRpcExplorerVersion={appData.versions.DOJO_EXPLORER_VERSION_TAG}
-            mempoolSpaceVersion={appData.versions.MEMPOOL_WEB_VERSION_TAG}
-          />
-        </MotionItem>
+        {appData.mempoolInstalled && (
+          <MotionItem>
+            <BlockExplorerCard
+              explorerType={appData.blockExplorerType}
+              logHref="/logs/explorer"
+              onionUrl={appData.blockExplorerOnionUrl}
+              btcRpcExplorerVersion={appData.versions.DOJO_EXPLORER_VERSION_TAG}
+              mempoolSpaceVersion={appData.versions.MEMPOOL_WEB_VERSION_TAG}
+            />
+          </MotionItem>
+        )}
       </div>
     </MotionContainer>
   );

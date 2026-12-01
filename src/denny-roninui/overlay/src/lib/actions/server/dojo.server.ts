@@ -142,7 +142,7 @@ type DojoServiceCommand = "start" | "stop" | "restart";
 export const manageDojoAction = (_command: DojoServiceCommand) =>
   Promise.resolve(
     actionError<DojoDashboardErrors>({
-      form: "Manage the Dojo service in umbrelOS.",
+      form: "Manage the RoninUI app and its Dojo services in umbrelOS.",
     }),
   );
 
@@ -151,7 +151,7 @@ export const saveDojoSettingsAction = (
 ) =>
   Promise.resolve(
     actionError<DojoSettingsErrors>({
-      form: "Change these options in the Dojo app settings.",
+      form: "Change these options in the RoninUI app settings in Umbrel.",
     }),
   );
 

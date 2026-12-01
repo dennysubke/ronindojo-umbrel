@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/verify-standalone.yml'
       - 'denny-roninui/**'
+      - 'src/denny-roninui/**'
       - 'tests/**'
   workflow_dispatch:
 
@@ -15,9 +17,26 @@ jobs:
   standalone:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [core, knots]
+    env:
+      SMOKE_BITCOIN_CLIENT: ${{ matrix.client }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify the distributed bundle and its corresponding source
+        run: |
+          release=denny-roninui/hooks/runtime
+          recipe=src/denny-roninui
+          (cd "$release" && sha256sum --strict --check sha256)
+          cmp "$recipe/runtime-launch.sh" "$release/launch"
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          tar -xOzf "$release/roninui.tgz" .output/public/source.tgz |
+            tar -C "$work" -xzf - build-recipe
+          diff -qr "$recipe" "$work/build-recipe"
       - name: Start the distributed app and verify its wallet backend
         run: bash tests/standalone-stack.sh

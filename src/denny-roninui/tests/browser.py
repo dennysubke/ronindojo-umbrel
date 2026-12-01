@@ -40,6 +40,30 @@ with sync_playwright() as pw:
         response = page.goto(base + path, wait_until="domcontentloaded")
         assert response and response.ok, f"{path}: {response.status if response else 'No response'}"
         expect(page.get_by_text("Something went wrong", exact=True)).to_have_count(0)
+    app_id = os.environ.get("APP_ID", "denny-roninui")
+    for route, label, destination in [
+        ("/dojo", "Dojo settings", f"/?dialog=app-settings&app={app_id}"),
+        ("/troubleshooting", "Open Dojo logs", f"/settings?dialog=troubleshoot&app={app_id}"),
+    ]:
+        page.goto(base + route, wait_until="domcontentloaded")
+        page.get_by_role("button", name=label, exact=True).click()
+        page.wait_for_url(desktop + destination, wait_until="domcontentloaded")
+    page.goto(base + "/logs/nodejs", wait_until="domcontentloaded")
+    expect(page.get_by_text("RoninUI and Dojo", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Open logs", exact=True).first.click()
+    page.wait_for_url(desktop + f"/settings?dialog=troubleshoot&app={app_id}")
+    fixture_key = os.environ.get("RONINUI_TEST_DOJO_ADMIN_KEY")
+    if fixture_key:
+        page.goto(base + "/dojo", wait_until="domcontentloaded")
+        page.get_by_role("button", name="Maintenance Tool", exact=True).click()
+        expect(page.get_by_role("textbox", name="Dojo administrator key")).to_have_count(0)
+        with page.expect_response(lambda response: response.request.method == "POST") as key_response:
+            page.get_by_role("button", name="Show administrator key", exact=True).click()
+        assert "no-store" in key_response.value.headers.get("cache-control", "")
+        expect(page.get_by_role("textbox", name="Dojo administrator key")).to_have_value(fixture_key)
+        page.keyboard.press("Escape")
+        page.get_by_role("button", name="Maintenance Tool", exact=True).click()
+        expect(page.get_by_role("button", name="Show administrator key", exact=True)).to_be_visible()
     assert not errors, errors
     browser.close()
     print("Authenticated RoninUI routes and all three umbrelOS system actions passed.")

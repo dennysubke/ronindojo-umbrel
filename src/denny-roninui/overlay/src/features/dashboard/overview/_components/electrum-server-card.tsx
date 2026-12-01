@@ -70,13 +70,15 @@ export function ElectrumServerCard({
   const hasTcpAddress = tcpAddress !== unavailableAddress;
   const qrCodeValue = hasTcpAddress ? `tcp://${tcpAddress}` : "";
   const bitcoinCoreHeight = blockchainInfo?.headers ?? 0;
-  const indexerHeight = dojoStatus?.indexer.maxHeight ?? 0;
+  const indexerHeight = dojoStatus?.indexer.maxHeight;
   const syncPercentage =
-    bitcoinCoreHeight > 0
+    bitcoinCoreHeight > 0 && indexerHeight != null
       ? Math.min(100, (indexerHeight / bitcoinCoreHeight) * 100)
-      : 0;
+      : null;
   const isSynced =
-    bitcoinCoreHeight > 0 && indexerHeight >= bitcoinCoreHeight - 3;
+    bitcoinCoreHeight > 0 &&
+    indexerHeight != null &&
+    indexerHeight >= bitcoinCoreHeight - 3;
   const syncBadgeClasses = isSynced
     ? "text-emerald-500 border-emerald-500/40"
     : "text-amber-500 border-amber-500/40";
@@ -213,16 +215,14 @@ export function ElectrumServerCard({
               Sync status
             </span>
             <Badge variant="outline" className={syncBadgeClasses}>
-              {!blockchainInfo || !dojoStatus
+              {syncPercentage === null
                 ? "Unavailable"
                 : isSynced
                   ? "Synced"
                   : "Syncing"}
             </Badge>
           </div>
-          <Progress
-            value={blockchainInfo && dojoStatus ? syncPercentage : null}
-          >
+          <Progress value={syncPercentage}>
             <ProgressLabel className="text-xs text-muted-foreground">
               Index
             </ProgressLabel>

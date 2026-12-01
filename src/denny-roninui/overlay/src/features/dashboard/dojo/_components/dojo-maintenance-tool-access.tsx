@@ -22,11 +22,84 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { revealDojoAdminKey } from "@/lib/actions/dojo-maintenance-key";
 import { copyText } from "@/lib/copy-text";
 
 type Props = {
   dojoMaintenanceToolUrl: string | null;
 };
+
+// The dialog unmounts this field on close, clearing the revealed credential.
+function AdminKeyField() {
+  const [key, setKey] = React.useState<string | null>(null);
+  const [loading, setLoading] = React.useState(false);
+
+  const toggleKey = React.useCallback(async () => {
+    if (key !== null) {
+      setKey(null);
+      return;
+    }
+    setLoading(true);
+    try {
+      const result = await revealDojoAdminKey();
+      if (result) setKey(result);
+      else toast.error("The Dojo administrator key is unavailable.");
+    } catch {
+      toast.error("Could not retrieve the Dojo administrator key.");
+    } finally {
+      setLoading(false);
+    }
+  }, [key]);
+  const copyKey = React.useCallback(async () => {
+    if (!key) return;
+    try {
+      await copyText(key);
+      toast.success("Administrator key copied");
+    } catch {
+      toast.error("Select the administrator key and copy it manually.");
+    }
+  }, [key]);
+
+  return (
+    <Field>
+      <FieldLabel>Maintenance tool administrator key</FieldLabel>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={toggleKey}
+        disabled={loading}
+      >
+        {loading
+          ? "Loading…"
+          : key === null
+            ? "Show administrator key"
+            : "Hide administrator key"}
+      </Button>
+      {key !== null && (
+        <InputGroup>
+          <InputGroupInput
+            value={key}
+            readOnly
+            aria-label="Dojo administrator key"
+            autoComplete="off"
+            spellCheck={false}
+            className="font-mono"
+          />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              size="icon-xs"
+              aria-label="Copy administrator key"
+              onClick={copyKey}
+            >
+              <Copy />
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      )}
+    </Field>
+  );
+}
 
 export function DojoMaintenanceToolAccess({ dojoMaintenanceToolUrl }: Props) {
   const onionAddressValue = dojoMaintenanceToolUrl ?? "";
@@ -66,7 +139,7 @@ export function DojoMaintenanceToolAccess({ dojoMaintenanceToolUrl }: Props) {
         <DialogHeader>
           <DialogTitle>Dojo Maintenance Tool</DialogTitle>
           <DialogDescription>
-            Open Dojo Maintenance Tool in a new browser window.
+            Open the bundled Dojo maintenance tool in Tor Browser.
           </DialogDescription>
         </DialogHeader>
 
@@ -107,10 +180,7 @@ export function DojoMaintenanceToolAccess({ dojoMaintenanceToolUrl }: Props) {
               </InputGroup>
             </Field>
 
-            <p className="text-sm text-muted-foreground">
-              The administrator key is available in your Dojo app under
-              Advanced.
-            </p>
+            <AdminKeyField />
           </FieldGroup>
 
           <div className="flex flex-col gap-2">

@@ -44,13 +44,13 @@ export function SamouraiDojoCard(props: Props) {
   const syncPercentage =
     bitcoinCoreHeight !== undefined &&
     bitcoinCoreHeight > 0 &&
-    dojoHeight !== undefined
+    dojoHeight != null
       ? Math.min(100, (dojoHeight / bitcoinCoreHeight) * 100)
       : null;
   const isSynced =
     bitcoinCoreHeight !== undefined &&
     bitcoinCoreHeight > 0 &&
-    dojoHeight !== undefined &&
+    dojoHeight != null &&
     dojoHeight >= bitcoinCoreHeight - 3;
   const syncBadgeClasses = isSynced
     ? "text-emerald-500 border-emerald-500/40"

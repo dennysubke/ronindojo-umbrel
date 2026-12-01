@@ -56,7 +56,11 @@ export function DojoOverView({
 }: DojoOverviewProps) {
   const blockchainInfo = blockchainInfoData;
   const dojoStatus = dojoStatusData;
-  if (!blockchainInfo || !dojoStatus || blockchainInfo.headers < 1)
+  if (
+    !blockchainInfo ||
+    dojoStatus?.blocks == null ||
+    blockchainInfo.headers < 1
+  )
     return (
       <OverviewPanel
         icon={<Blocks className="size-4" />}

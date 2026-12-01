@@ -35,10 +35,8 @@ function ownerForLog(
     case "mempool_api":
     case "mempool_web":
       return "mempool";
-    case "ronin-ui":
-      return apps.roninui;
     default:
-      return "dojo";
+      return apps.roninui;
   }
 }
 
@@ -46,17 +44,16 @@ function LogsPage() {
   const { container } = Route.useParams();
   if (!isValidLogsParam(container)) throw notFound();
   const apps = Route.useLoaderData();
-  const { bitcoin, indexer, roninui } = apps;
+  const { bitcoin, indexer, roninui, mempoolInstalled } = apps;
   const selected = ownerForLog(container, apps);
   const owners = [
     {
       id: bitcoin,
       title: bitcoin === "bitcoin-knots" ? "Bitcoin Knots" : "Bitcoin node",
     },
-    { id: "dojo", title: "Dojo" },
+    { id: roninui, title: "RoninUI and Dojo" },
     { id: indexer, title: indexer === "fulcrum" ? "Fulcrum" : "Electrs" },
-    { id: "mempool", title: "Mempool" },
-    { id: roninui, title: "RoninUI" },
+    ...(mempoolInstalled ? [{ id: "mempool", title: "Mempool" }] : []),
   ];
   const sorted = [
     ...owners.filter((app) => app.id === selected),

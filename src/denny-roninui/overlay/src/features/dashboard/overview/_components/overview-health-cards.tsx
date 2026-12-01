@@ -41,6 +41,12 @@ export function nodeHealth(
       detail: "Blockchain validation is in progress.",
       ready: false,
     };
+  if (dojo.blocks === null)
+    return {
+      label: "Tracker height unavailable",
+      detail: "Dojo is waiting for its wallet database.",
+      ready: false,
+    };
   if (chain.blocks - dojo.blocks > 3)
     return {
       label: "Dojo is catching up",
